@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('distributors', function (Blueprint $table) {
             $table->id();
             $table->string('nama_distributor');
-            $table->string('lokasi');
+            $table->string('kota');
+            $table->string('provinsi');
             $table->string('kontak');
             $table->string('email');
             $table->timestamps();

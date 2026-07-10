@@ -11,7 +11,8 @@ class Distributor extends Model
 
     protected $fillable = [
         'nama_distributor',
-        'lokasi',
+        'kota',
+        'provinsi',
         'kontak',
         'email',
     ];

@@ -41,7 +41,9 @@
                         <img class="img-fluid"
                             src="{{ asset('assets/templates/user/img/login.jpg') }}" alt="">
                         <div class="hover">
+                            <h4>Already have an account?</h4>
                             <p>There are advances being made in science and technology everyday, and a good example of this is the</p>
+                            <a class="primary-btn" href="{{ url('/') }}">Login Now</a>
                         </div>
                     </div>
                 </div>

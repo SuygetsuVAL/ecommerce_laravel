@@ -1,5 +1,4 @@
 @extends('layouts.user.main')
-
 @section('content')
 <!-- start banner Area -->
 <section class="banner-area">
@@ -12,8 +11,7 @@
                         <div class="col-lg-5 col-md-6">
                             <div class="banner-content">
                                 <h1>Nike New <br>Collection!</h1>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
                             </div>
                         </div>
                         <div class="col-lg-7">
@@ -37,8 +35,7 @@
             <div class="col-lg-6 text-center">
                 <div class="section-title">
                     <h1>Latest Products</h1>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore
-                    magna aliqua.</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
             </div>
         </div>
@@ -47,18 +44,25 @@
             @forelse ($products as $item)
                 <div class="col-lg-3 col-md-6">
                     <div class="single-product">
-                        <img class="img-fluid" src="{{ asset('images/' . $item->images) }}" alt="">
+                        <img class="img-fluid" src="{{ asset('images/' . $item->image) }}" alt="">
                         <div class="product-details">
                             <h6>{{ $item->name }}</h6>
                             <div class="price">
-                                <h6>{{ $item->price }} Points</h6>
+                                @if($item->is_flash_sale && !is_null($item->discount_price))
+                                    <h6 style="text-decoration: line-through; color: #999; font-size:12px; margin-bottom: 2px;">
+                                        Harga Normal: {{ $item->price }} Points
+                                    </h6>
+                                    <h6 style="color: #e44; font-weight: bold;">Harga Promo: {{ $item->discount_price }} Points <span class="badge badge-danger text-white">Sale</span></h6>
+                                @else
+                                    <h6>Harga: {{ $item->price }} Points</h6>
+                                @endif
                             </div>
                             <div class="prd-bottom">
-                                <a href="#" class="social-info">
+                                <a class="social-info" href="javascript:void(0);" onclick="confirmPurchase('{{ $item->id }}', '{{ Auth::user()->id }}')">
                                     <span class="ti-bag"></span>
                                     <p class="hover-text">Beli</p>
                                 </a>
-                                <a href="#" class="social-info">
+                                <a href="{{ route('user.detail.product', $item->id) }}" class="social-info">
                                     <span class="lnr lnr-move"></span>
                                     <p class="hover-text">Detail</p>
                                 </a>
@@ -77,4 +81,24 @@
     </div>
 </section>
 <!-- end product Area -->
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmPurchase(productId, userId) {
+        Swal.fire({
+            title: 'Apakah Anda yakin?',
+            text: "Anda akan membeli produk ini!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Ya, Beli!',
+            cancelButtonText: 'Batal'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = '/product/purchase/' + productId + '/' + userId;
+            }
+        });
+    }
+</script>
 @endsection

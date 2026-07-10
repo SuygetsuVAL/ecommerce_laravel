@@ -21,7 +21,7 @@ class AuthController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'name'     => 'required',
-            'email'    => 'required|email:dns|unique:users,email',
+            'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:8|max:15',
         ]);
 
@@ -30,10 +30,20 @@ class AuthController extends Controller
             return redirect()->back();
         }
 
+        $baseUsername = strtolower(str_replace(' ', '', $request->name));
+        $username = $baseUsername;
+        $counter = 1;
+        while (User::where('username', $username)->exists()) {
+            $username = $baseUsername . $counter;
+            $counter++;
+        }
+
         User::create([
             'name'     => $request->name,
+            'username' => $username,
             'email'    => $request->email,
             'password' => Hash::make($request->password),
+            'point'    => 10000,
         ]);
 
         toast('Registrasi berhasil! Silakan login.', 'success');
@@ -43,7 +53,7 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'email' => 'required|email:dns',
+            'email' => 'required|email',
             'password' => 'required|min:8|max:15',
         ]);
 

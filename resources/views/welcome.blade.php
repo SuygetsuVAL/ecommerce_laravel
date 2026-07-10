@@ -39,7 +39,7 @@
                         <div class="hover">
                             <h4>New to our website?</h4>
                             <p>There are advances being made in science and technology everyday, and a good example of this is the</p>
-                            <a class="primary-btn" href="#">Create an Account</a>
+                            <a class="primary-btn" href="{{ route('register') }}">Create an Account</a>
                         </div>
                     </div>
                 </div>
@@ -132,7 +132,8 @@
                             <thead>
                                 <tr>
                                     <th>Nama</th>
-                                    <th>Lokasi</th>
+                                    <th>Kota</th>
+                                    <th>Provinsi</th>
                                     <th>Kontak</th>
                                 </tr>
                             </thead>
@@ -140,12 +141,13 @@
                                 @forelse ($distributors as $item)
                                 <tr>
                                     <td>{{ $item->nama_distributor }}</td>
-                                    <td>{{ $item->lokasi }}</td>
+                                    <td>{{ $item->kota }}</td>
+                                    <td>{{ $item->provinsi }}</td>
                                     <td>{{ $item->kontak }}</td>
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td class="text-center" colspan="3">Data Kosong</td>
+                                    <td class="text-center" colspan="4">Data Kosong</td>
                                 </tr>
                                 @endforelse
                             </tbody>
